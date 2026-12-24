@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronPulse Gym - Memberships</title>
+    <style>
+        :root { --primary: #0056b3; --primary-dark: #003d82; --bg: #f4f7fb; --card: #fff; --text: #1f2937; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; }
+        header { background: #fff; padding: 1rem 6%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 10; }
+        .logo { color: var(--primary); font-weight: 700; font-size: 1.35rem; }
+        nav a { margin-left: 1.5rem; text-decoration: none; color: var(--text); font-weight: 500; }
+       .hero { background: linear-gradient(135deg, rgba(0, 86, 179, 0.84), rgba(0, 61, 130, 0.88)), url("assets/strength-floor.jpg") center / cover no-repeat; color: #fff; text-align: center; padding: 4rem 6%; }
+       .hero p { max-width: 620px; margin: 0 auto 1.5rem; opacity: 0.92; }
+        .btn { display: inline-block; background: #fff; color: var(--primary); padding: 0.7rem 1.5rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; }
+        .container { max-width: 1050px; margin: 3rem auto; padding: 0 6%; }
+        .section-title { text-align: center; color: var(--primary); margin-bottom: 0.5rem; font-size: 1.7rem; }
+        .section-sub { text-align: center; color: #4b5563; margin-bottom: 2rem; }
+        .toolbar input { width: 100%; padding: 0.75rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 1.5rem; font-size: 1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+        .card { background: var(--card); padding: 1.5rem; border-radius: 12px; border-top: 4px solid var(--primary); box-shadow: 0 4px 14px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+        .price { font-size: 1.35rem; font-weight: 700; color: var(--text); margin: 0.35rem 0; }
+        .card-btn { background: var(--primary); color: #fff; border-radius: 8px; width: 100%; }
+
+        .tour-card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+        .tour-media { position: relative; height: 185px; background: linear-gradient(135deg, #0056b3, #3b82f6); display: flex; align-items: center; justify-content: center; }
+        .tour-media::before { content: attr(data-label); color: #fff; font-weight: 600; }
+        .tour-media.has-photo::before { content: none; }
+        .tour-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .tour-body { padding: 1rem 1.25rem; }
+        .tour-body h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 0.25rem; }
+        .tour-body p { color: #4b5563; font-size: 0.92rem; }
+
+        .trainers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .trainer-box { background: #fff; border-left: 4px solid var(--primary); padding: 1.25rem 1.5rem; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+        .trainer-box h3 { color: var(--primary); margin-bottom: 0.35rem; }
+
+        .form-card { background: var(--card); max-width: 580px; margin: 0 auto; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+        .field { margin-bottom: 1rem; }
+        .field label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+        .field input, .field select, .field textarea { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+        #status, #reviewStatus { margin-top: 1rem; font-weight: 600; text-align: center; }
+
+        .review-list { max-width: 720px; margin: 2rem auto 0; display: grid; gap: 1rem; }
+        .review-item { background: #fff; padding: 1.25rem; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+        .review-top { display: flex; justify-content: space-between; font-weight: 700; color: var(--primary); margin-bottom: 0.35rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">IronPulse Gym</div>
+        <nav>
+            <a href="#plans">Plans</a>
+            <a href="#gym-tour">Gym Tour</a>
+            <a href="#join">Join Now</a>
+            <a href="#reviews">Reviews</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Build Strength With Flexible Memberships</h1>
+        <p>Monthly, quarterly, and personal training plans connected to your Java backend.</p>
+        <a href="#join" class="btn">Book Free Trial</a>
+    </section>
+
+    <section id="plans" class="container">
+        <div class="toolbar">
+            <input id="searchInput" type="text" placeholder="Search plans (e.g. Monthly, Quarterly, PT, Sauna)...">
+        </div>
+        <div class="grid" id="plansGrid"></div>
+    </section>
+
+    <section id="gym-tour" class="container">
+        <h2 class="section-title">Inside IronPulse Gym</h2>
+        <p class="section-sub">Dedicated Ladies &amp; Gents trainers, batch coaching, and full workout zones.</p>
+        <div class="grid">
+            <article class="tour-card">
+                <div class="tour-media" data-label="Strength Floor">
+                    <img src="assets/strength-floor.jpg" alt="Strength floor" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                </div>
+                <div class="tour-body">
+                    <h3>Strength Floor</h3>
+                    <p>Racks, plates, dumbbells &amp; benches.</p>
+                </div>
+            </article>
+            <article class="tour-card">
+                <div class="tour-media" data-label="Cardio & HIIT">
+                    <img src="assets/cardio-hiit.jpg" alt="Cardio and HIIT zone" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                </div>
+                <div class="tour-body">
+                    <h3>Cardio &amp; HIIT Zone</h3>
+                    <p>Morning &amp; evening batch workouts.</p>
+                </div>
+            </article>
+            <article class="tour-card">
+                <div class="tour-media" data-label="Sauna & Recovery">
+                    <img src="assets/sauna-recovery.jpg" alt="Sauna and recovery" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                </div>
+                <div class="tour-body">
+                    <h3>Recovery &amp; Sauna</h3>
+                    <p>Mobility, stretching &amp; recovery.</p>
+                </div>
+            </article>
+            <article class="tour-card">
+                <div class="tour-media" data-label="Trainers Team">
+                    <img src="assets/trainers-team.jpg" alt="Trainers team" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                </div>
+                <div class="tour-body">
+                    <h3>Trainers Team</h3>
+                    <p>Certified Ladies &amp; Gents coaches.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="trainers-grid">
+            <div class="trainer-box">
+                <h3>Ladies Trainers</h3>
+                <p>Dedicated female coaches for comfort batches, strength basics &amp; guidance.</p>
+            </div>
+            <div class="trainer-box">
+                <h3>Gents Trainers</h3>
+                <p>Experienced male coaches for hypertrophy, conditioning &amp; PT support.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="join" class="container">
+        <div class="form-card">
+            <h2 style="color: var(--primary); margin-bottom: 1rem; text-align: center;">Membership Registration</h2>
+            <form id="joinForm">
+                <div class="field">
+                    <label for="name">Full Name</label>
+                    <input id="name" type="text" required placeholder="Your name">
+                </div>
+                <div class="field">
+                    <label for="phone">Phone Number</label>
+                    <input id="phone" type="tel" required placeholder="9876543210">
+                </div>
+                <div class="field">
+                    <label for="plan">Membership Plan</label>
+                    <select id="plan">
+                        <option value="Starter Monthly">Starter Monthly (₹1,200 / mo)</option>
+                        <option value="Pro Quarterly">Pro Quarterly (₹3,100 / 3 mo)</option>
+                        <option value="PT Annual">PT Annual (₹11,500 / yr)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="batch">Preferred Batch</label>
+                    <select id="batch">
+                        <option value="Morning (5 AM - 9 AM)">Morning (5 AM - 9 AM)</option>
+                        <option value="Evening (5 PM - 10 PM)">Evening (5 PM - 10 PM)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="trainerPref">Trainer Preference</label>
+                    <select id="trainerPref">
+                        <option value="Any Trainer">Any Trainer</option>
+                        <option value="Ladies Trainer">Ladies Trainer</option>
+                        <option value="Gents Trainer">Gents Trainer</option>
+                    </select>
+                </div>
+                <button class="btn card-btn" type="submit">Submit Membership Request</button>
+            </form>
+            <div id="status"></div>
+        </div>
+    </section>
+
+    <section id="reviews" class="container">
+        <div class="form-card">
+            <h2 style="color: var(--primary); margin-bottom: 1rem; text-align: center;">Member Reviews</h2>
+            <form id="reviewForm">
+                <div class="field">
+                    <label for="reviewerName">Your Name</label>
+                    <input id="reviewerName" type="text" required placeholder="Your name">
+                </div>
+                <div class="field">
+                    <label for="rating">Rating</label>
+                    <select id="rating">
+                        <option value="5">5 ★</option>
+                        <option value="4">4 ★</option>
+                        <option value="3">3 ★</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="comment">Review</label>
+                    <textarea id="comment" rows="3" required placeholder="Share your experience..."></textarea>
+                </div>
+                <button class="btn card-btn" type="submit">Post Review</button>
+            </form>
+            <div id="reviewStatus"></div>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+    </section>
+
+    <script>
+        const API_BASE = "http://localhost:8082";
+        let allPlans = [];
+
+        function selectPlan(planName) {
+            document.getElementById("plan").value = planName;
+            document.getElementById("join").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function renderPlans(items) {
+            const grid = document.getElementById("plansGrid");
+            grid.innerHTML = items.map(p => `
+                <article class="card">
+                    <div>
+                        <h3 style="color: var(--primary);">${p.name}</h3>
+                        <div class="price">${p.price}</div>
+                        <p style="font-size: 0.92rem; color: #4b5563;">Batch: ${p.batch}</p>
+                        <p style="margin-top: 0.5rem;">${p.perks}</p>
+                    </div>
+                    <button class="btn card-btn" onclick="selectPlan('${p.name}')">Select Plan</button>
+                </article>
+            `).join("");
+        }
+
+        async function loadPlans() {
+            try {
+                const res = await fetch(`${API_BASE}/api/plans`);
+                allPlans = await res.json();
+                renderPlans(allPlans);
+            } catch {
+                allPlans = [
+                    { name: "Starter Monthly", price: "₹1,200 / mo", batch: "Morning & Evening", perks: "Cardio + Strength floor access" },
+                    { name: "Pro Quarterly", price: "₹3,100 / 3 mo", batch: "Flexible", perks: "Full gym + Group HIIT + Diet chart" }
+                ];
+                renderPlans(allPlans);
+            }
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            const q = e.target.value.toLowerCase().trim();
+            renderPlans(allPlans.filter(p =>
+                p.name.toLowerCase().includes(q) || p.perks.toLowerCase().includes(q) || p.batch.toLowerCase().includes(q)
+            ));
+        });
+
+        document.getElementById("joinForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const status = document.getElementById("status");
+            const payload = {
+                name: document.getElementById("name").value.trim(),
+                phone: document.getElementById("phone").value.trim(),
+                plan: document.getElementById("plan").value,
+                batch: document.getElementById("batch").value,
+                trainerPreference: document.getElementById("trainerPref").value
+            };
+
+            try {
+                const res = await fetch(`${API_BASE}/api/memberships`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || "Failed");
+                status.style.color = "#15803d";
+                status.textContent = data.message;
+                e.target.reset();
+            } catch {
+                status.style.color = "#b91c1c";
+                status.textContent = "Java backend (localhost:8081) run aagudha nu check pannunga.";
+            }
+        });
+
+        async function loadReviews() {
+            const list = document.getElementById("reviewList");
+            try {
+                const res = await fetch(`${API_BASE}/api/reviews`);
+                if (!res.ok) return;
+                const items = await res.json();
+                list.innerHTML = items.map(r => `
+                    <div class="review-item">
+                        <div class="review-top"><span>${r.name}</span><span>${r.rating} ★</span></div>
+                        <p>${r.review || r.comment || ""}</p>
+                    </div>
+                `).join("");
+            } catch {}
+        }
+
+        document.getElementById("reviewForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const status = document.getElementById("reviewStatus");
+            const payload = {
+                name: document.getElementById("reviewerName").value.trim(),
+                rating: Number(document.getElementById("rating").value),
+               review: document.getElementById("comment").value.trim()
+            };
+            try {
+                const res = await fetch(`${API_BASE}/api/reviews`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || "Failed");
+                status.style.color = "#15803d";
+                status.textContent = "Review posted!";
+                e.target.reset();
+                loadReviews();
+            } catch {
+                status.style.color = "#b91c1c";
+                status.textContent = "Backend-ல /api/reviews இன்னும் சேர்க்கல (அடுத்த step-ல சேர்க்கலாம்).";
+            }
+        });
+
+        loadPlans();
+        loadReviews();
+    </script>
+</body>
+</html>
